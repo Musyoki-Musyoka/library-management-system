@@ -1,28 +1,44 @@
-import { Link } from 'react-router-dom'
+import { Link } from "react-router-dom";
+import { useReadingList } from "../context/ReadingListContext";
 
-function BookCard({ book }) {
-  const available = book.availableCopies > 0
+export default function BookCard({ book }) {
+  const { readingList, addBook, removeBook } = useReadingList();
+  const saved = readingList.some((item) => item.id === book.id);
 
   return (
-    <Link
-      to={`/books/${book.id}`}
-      className="bg-white rounded-lg shadow hover:shadow-md transition p-4 flex flex-col gap-2"
-    >
-      {book.coverImage ? (
-        <img src={book.coverImage} alt={book.title} className="w-full h-48 object-cover rounded" />
-      ) : (
-        <div className="w-full h-48 bg-gray-200 rounded flex items-center justify-center text-gray-500 text-sm">
-          No cover
+    <article className="flex flex-col rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+      <Link to={`/books/${book.id}`} className="block">
+        <div className="mb-4 flex h-40 items-center justify-center rounded-md bg-gray-200 text-sm text-gray-500">
+          {book.coverUrl ? (
+            <img
+              src={book.coverUrl}
+              alt={book.title}
+              className="h-full w-full rounded-md object-cover"
+            />
+          ) : (
+            "No cover"
+          )}
         </div>
-      )}
-      <h3 className="font-semibold text-gray-800">{book.title}</h3>
-      <p className="text-sm text-gray-600">by {book.author}</p>
-      <p className="text-xs text-gray-500">{book.genre?.name}</p>
-      <span className={available ? 'text-green-600 text-sm' : 'text-red-600 text-sm'}>
-        {available ? `${book.availableCopies} available` : 'Checked out'}
-      </span>
-    </Link>
-  )
-}
+        <h3 className="font-medium text-gray-900">{book.title}</h3>
+        <p className="text-sm text-gray-600">by {book.author}</p>
+        <p className="mt-1 text-xs text-gray-500">{book.genre?.name}</p>
+      </Link>
 
-export default BookCard
+      <div className="mt-3 flex items-center justify-between">
+        <span className="text-sm text-emerald-600">
+          {book.availableCopies} available
+        </span>
+        <button
+          onClick={() => (saved ? removeBook(book.id) : addBook(book))}
+          className={
+            saved
+              ? "rounded-md border border-red-200 px-2 py-1 text-xs text-red-600 hover:bg-red-50"
+              : "rounded-md border border-emerald-200 px-2 py-1 text-xs text-emerald-700 hover:bg-emerald-50"
+          }
+        >
+          {saved ? "Remove" : "Save"}
+        </button>
+      </div>
+    </article>
+  );
+}
