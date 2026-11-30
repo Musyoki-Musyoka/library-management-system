@@ -21,7 +21,7 @@ export default function Navbar() {
                 <div className="flex items-center gap-5 text-sm">
                     <Link to="/reading-list" className="text-gray-700 hover:text-emerald-600">
                     Reading List
-                    <span className="ml-1 rounded-full bg-emerald-600 px-2 py-0.5 text-xs text-white">
+                    <span className="ml-1.5 inline-flex min-w-6 items-center justify-center rounded-full bg-emerald-600 px-1.5 py-0.5 font-semibold text-white">
                         {readingList.Length}
                     </span>
                     </Link>
