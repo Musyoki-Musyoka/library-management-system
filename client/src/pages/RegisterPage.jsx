@@ -47,13 +47,13 @@ export default function RegisterPage() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-12">
-      <h1 className="mb-6 text-2xl font-semibold text-gray-900">
+      <h1 className="mb-6 text-2xl font-semibold text-parchment">
         Create an account
       </h1>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="mb-1 block text-sm font-medium text-gray-700">
+          <label className="mb-1 block text-sm font-medium text-sage">
             Name
           </label>
           <input
@@ -62,12 +62,12 @@ export default function RegisterPage() {
             value={formData.name}
             onChange={handleChange}
             required
-            className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-emerald-500 focus:outline-none"
+            className="w-full rounded-md border border-gold-700/50 px-3 py-2 focus:border-emerald-500 focus:outline-none"
           />
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-gray-700">
+          <label className="mb-1 block text-sm font-medium text-sage">
             Email
           </label>
           <input
@@ -76,12 +76,12 @@ export default function RegisterPage() {
             value={formData.email}
             onChange={handleChange}
             required
-            className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-emerald-500 focus:outline-none"
+            className="w-full rounded-md border border-gold-700/50 px-3 py-2 focus:border-emerald-500 focus:outline-none"
           />
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-gray-700">
+          <label className="mb-1 block text-sm font-medium text-sage">
             Password
           </label>
           <input
@@ -91,13 +91,13 @@ export default function RegisterPage() {
             onChange={handleChange}
             required
             minLength={6}
-            className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-emerald-500 focus:outline-none"
+            className="w-full rounded-md border border-gold-700/50 px-3 py-2 focus:border-emerald-500 focus:outline-none"
           />
-          <p className="mt-1 text-xs text-gray-500">At least 6 characters.</p>
+          <p className="mt-1 text-xs text-sage-MUTED">At least 6 characters.</p>
         </div>
 
         {error && (
-          <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-600">
+          <p className="rounded-md border border-red-900/50 bg-red-950/40 px-3 py-2 text-sm text-red-300">
             {error}
           </p>
         )}
@@ -105,13 +105,13 @@ export default function RegisterPage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-md bg-emerald-600 px-4 py-2 text-white hover:bg-emerald-700 disabled:opacity-60"
+          className="w-full rounded-md bg-gold-400 px-4 py-2 font-medium text-riddler-950 transition hover:bg-gold-300 disabled:opacity-50"
         >
           {loading ? "Creating account..." : "Register"}
         </button>
       </form>
 
-      <p className="mt-4 text-sm text-gray-600">
+      <p className="mt-4 text-sm text-sage-MUTED">
         Already have an account?{" "}
         <Link to="/login" className="text-emerald-600 hover:underline">
           Log in

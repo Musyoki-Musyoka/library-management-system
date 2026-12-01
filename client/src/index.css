@@ -1,1 +1,59 @@
 @import "tailwindcss";
+
+@theme {
+
+  /* emerald — the suit */
+  --color-riddler-950: #04120c;
+  --color-riddler-900: #07231a;
+  --color-riddler-800: #0b3527;
+  --color-riddler-700: #124b37;
+  --color-riddler-600: #1a6b4d;
+  --color-riddler-500: #23926a;
+  --color-riddler-400: #35b98a;
+  --color-riddler-300: #6bd9b3;
+
+  /* gold — the foil */
+  --color-gold-100: #f5e6bb;
+  --color-gold-200: #edd79a;
+  --color-gold-300: #e3c46a;
+  --color-gold-400: #d4af37;
+  --color-gold-500: #b8912b;
+  --color-gold-600: #97741f;
+  --color-gold-700: #7d6118;
+
+  /* paper */
+  --color-parchment: #f2efe4;
+  --color-sage: #d8e8df;
+  --color-sage-muted: #a9bdb2;
+
+  --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+}
+
+body {
+  background-color: var(--color-riddler-950);
+  color: var(--color-sage);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  color: var(--color-parchment);
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background-color: var(--color-gold-400);
+  color: var(--color-riddler-950);
+}
+
+body {
+  background-image: radial-gradiesnt(
+    ellipse 80% 50% at 50% -20%,
+    rgba(35, 146, 106, 0.15),
+    transparent
+  );
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}

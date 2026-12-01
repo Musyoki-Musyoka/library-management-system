@@ -37,7 +37,7 @@ export default function BookDetail() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-12 text-gray-600">Loading book...</div>
+      <div className="mx-auto max-w-3xl px-4 py-12 text-sage-MUTED">Loading book...</div>
     );
   }
 
@@ -60,19 +60,19 @@ export default function BookDetail() {
         Back to catalog
       </Link>
 
-      <div className="rounded-lg border border-gray-200 bg-white p-6">
-        <h1 className="text-2xl font-semibold text-gray-900">{book.title}</h1>
-        <p className="mt-1 text-gray-600">by {book.author}</p>
-        <p className="mt-1 text-sm text-gray-500">{book.genre?.name}</p>
+      <div className="rounded-lg border border-gold-700/40 bg-riddler-800 p-6">
+        <h1 className="text-2xl font-semibold text-parchment">{book.title}</h1>
+        <p className="mt-1 text-sage-MUTED">by {book.author}</p>
+        <p className="mt-1 text-sm text-sage-MUTED">{book.genre?.name}</p>
 
         <dl className="mt-6 grid grid-cols-2 gap-4 text-sm">
           <div>
-            <dt className="text-gray-500">ISBN</dt>
-            <dd className="text-gray-900">{book.isbn}</dd>
+            <dt className="text-sage-MUTED">ISBN</dt>
+            <dd className="text-parchment">{book.isbn}</dd>
           </div>
           <div>
-            <dt className="text-gray-500">Available copies</dt>
-            <dd className="text-gray-900">
+            <dt className="text-sage-MUTED">Available copies</dt>
+            <dd className="text-parchment">
               {book.availableCopies} of {book.totalCopies}
             </dd>
           </div>

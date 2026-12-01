@@ -40,20 +40,20 @@ export default function SpaceBookingPage() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-12">
-      <h1 className="mb-2 text-2xl font-semibold text-gray-900">Book a study space</h1>
-      <p className="mb-6 text-sm text-gray-600">
+      <h1 className="mb-2 text-2xl font-semibold text-parchment">Book a study space</h1>
+      <p className="mb-6 text-sm text-sage-MUTED">
         Requests are reviewed by a librarian. Conflict checking arrives next week.
       </p>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="mb-1 block text-sm font-medium text-gray-700">Space</label>
+          <label className="mb-1 block text-sm font-medium text-sage">Space</label>
           <select
             name="spaceId"
             value={form.spaceId}
             onChange={handleChange}
             required
-            className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-emerald-500 focus:outline-none"
+            className="w-full rounded-md border border-gold-700/50 px-3 py-2 focus:border-emerald-500 focus:outline-none"
           >
             <option value="">Select a study space</option>
             {SPACES.map((space) => (
@@ -65,54 +65,54 @@ export default function SpaceBookingPage() {
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-gray-700">Date</label>
+          <label className="mb-1 block text-sm font-medium text-sage">Date</label>
           <input
             type="date"
             name="date"
             value={form.date}
             onChange={handleChange}
             required
-            className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-emerald-500 focus:outline-none"
+            className="w-full rounded-md border border-gold-700/50 px-3 py-2 focus:border-emerald-500 focus:outline-none"
           />
         </div>
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="mb-1 block text-sm font-medium text-gray-700">Start</label>
+            <label className="mb-1 block text-sm font-medium text-sage">Start</label>
             <input
               type="time"
               name="startTime"
               value={form.startTime}
               onChange={handleChange}
               required
-              className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-emerald-500 focus:outline-none"
+              className="w-full rounded-md border border-gold-700/50 px-3 py-2 focus:border-emerald-500 focus:outline-none"
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-medium text-gray-700">End</label>
+            <label className="mb-1 block text-sm font-medium text-sage">End</label>
             <input
               type="time"
               name="endTime"
               value={form.endTime}
               onChange={handleChange}
               required
-              className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-emerald-500 focus:outline-none"
+              className="w-full rounded-md border border-gold-700/50 px-3 py-2 focus:border-emerald-500 focus:outline-none"
             />
           </div>
         </div>
 
         {error && (
-          <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-600">{error}</p>
+          <p className="rounded-md border border-red-900/50 bg-red-950/40 px-3 py-2 text-sm text-red-300">{error}</p>
         )}
         {confirmation && (
-          <p className="rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+          <p className="rounded-md border border-riddler-600/60 bg-riddler-800 px-3 py-2 text-sm text-riddler-300">
             {confirmation}
           </p>
         )}
 
         <button
           type="submit"
-          className="w-full rounded-md bg-emerald-600 px-4 py-2 text-white hover:bg-emerald-700"
+          className="w-full rounded-md bg-gold-400 px-4 py-2 font-medium text-riddler-950 transition hover:bg-gold-300 disabled:opacity-50"
         >
           Request Booking
         </button>

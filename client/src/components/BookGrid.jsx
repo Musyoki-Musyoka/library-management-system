@@ -27,10 +27,10 @@ function BookGrid({ search, genreId }) {
       .finally(() => setLoading(false))
   }, [search, genreId])
 
-  if (loading) return <p className="text-gray-600">Loading books...</p>
+  if (loading) return <p className="text-sage-MUTED">Loading books...</p>
   if (error) return <p className="text-red-600">{error}</p>
   if (books.length === 0)
-    return <p className="text-gray-600">No books found. Try a different search.</p>
+    return <p className="text-sage-MUTED">No books found. Try a different search.</p>
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
