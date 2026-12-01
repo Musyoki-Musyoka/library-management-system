@@ -9,6 +9,7 @@ export default function BookCard({ book }) {
     <article className="flex flex-col rounded-lg border border-gold-700/40 bg-riddler-800 p-4 shadow-sm">
       <Link to={`/books/${book.id}`} className="block">
          <div className="mb-4 flex h-40 items-center justify-center rounded-md border border-gold-700/30 bg-riddler-900 text-sm text-sage-muted/60">
+            {book.coverUrl ? (
             <img
               src={book.coverUrl}
               alt={book.title}
