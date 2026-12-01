@@ -12,7 +12,7 @@ import {
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/roles.guard.js';
 import { Roles } from '../auth/roles.decorator.js';
-import { AuthenticatedRequest } from '../auth/authenticated-request.js';
+import type { AuthenticatedRequest } from '../auth/authenticated-request.js';
 import { BorrowRequestsService } from './borrow-requests.service.js';
 import { CreateBorrowRequestDto } from './dto/create-borrow-request.dto.js';
 import { UpdateBorrowStatusDto } from './dto/update-borrow-status.dto.js';
