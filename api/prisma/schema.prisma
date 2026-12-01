@@ -22,6 +22,8 @@ model User {
   updatedAt DateTime @updatedAt
 
   reviews   Review[]
+  borrowRequests BorrowRequest[]
+  bookings Booking[]
 }
 
 model Genre {
@@ -50,6 +52,7 @@ model Book {
   genre           Genre    @relation(fields: [genreId], references: [id], onDelete: Restrict)
 
   reviews         Review[]
+  borrowRequests BorrowRequest[]
 
   @@index([genreId])
   @@index([title])
@@ -70,5 +73,70 @@ model Review {
 
   @@unique([bookId, userId])
   @@index([bookId])
+  @@index([userId])
+}
+enum BorrowStatus {
+  REQUESTED
+  APPROVED
+  BORROWED
+  RETURNED
+  OVERDUE
+  CANCELLED
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+model BorrowRequest {
+  id          Int          @id @default(autoincrement())
+  userId      Int
+  bookId      Int
+  bookTitle   String
+  bookAuthor  String
+  status      BorrowStatus @default(REQUESTED)
+  requestDate DateTime     @default(now())
+  dueDate     DateTime?
+  returnDate  DateTime?
+  fineAmount  Float        @default(0)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book Book @relation(fields: [bookId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([bookId])
+  @@index([status])
+}
+
+model Space {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  capacity    Int
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  bookings Booking[]
+}
+
+model Booking {
+  id        Int           @id @default(autoincrement())
+  userId    Int
+  spaceId   Int
+  date      DateTime
+  startTime String        @db.VarChar(5)
+  endTime   String        @db.VarChar(5)
+  status    BookingStatus @default(CONFIRMED)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  space Space @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+
+  @@index([spaceId, date])
   @@index([userId])
 }
